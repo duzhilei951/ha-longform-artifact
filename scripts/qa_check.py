@@ -100,7 +100,23 @@ PROBE_JS = r"""
     });
     window.scrollTo(0, 0);
 
+    var verdictEl = document.querySelector('.verdict');
+    var cardEl = document.querySelector('.card');
+    var panelEl = document.querySelector('.panel');
+    var signature = {
+      visual: de.getAttribute('data-visual'),
+      mode: de.getAttribute('data-mode'),
+      preset: de.getAttribute('data-preset'),
+      proseFont: proseStyle.fontFamily,
+      verdictBg: verdictEl ? getComputedStyle(verdictEl).backgroundColor : null,
+      verdictRadius: verdictEl ? getComputedStyle(verdictEl).borderTopLeftRadius : null,
+      cardRadius: cardEl ? getComputedStyle(cardEl).borderTopLeftRadius : null,
+      cardShadow: cardEl ? getComputedStyle(cardEl).boxShadow : null,
+      panelBg: panelEl ? getComputedStyle(panelEl).backgroundColor : null
+    };
+
     var res = {
+      signature: signature,
       viewport: de.clientWidth + 'x' + de.clientHeight,
       scrollWidth: de.scrollWidth,
       clientWidth: de.clientWidth,

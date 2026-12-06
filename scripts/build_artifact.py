@@ -27,7 +27,7 @@ DEFAULT_CSS = SKILL_ROOT / "templates" / "base.css"
 DEFAULT_JS = SKILL_ROOT / "templates" / "base.js"
 
 PAGE = Template("""<!DOCTYPE html>
-<html lang="$lang" data-doc-id="$doc_id" data-mode="$mode" data-preset="$preset">
+<html lang="$lang" data-doc-id="$doc_id" data-mode="$mode" data-preset="$preset" data-visual="$visual">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -85,6 +85,13 @@ NOTE_ICONS = {
 }
 
 PANEL_BLOCKS = {"prose", "note", "table", "bars", "findings", "kv", "quote", "sources"}
+
+VISUALS = ("muse", "briefing", "editorial")
+VISUAL_LABELS = {"muse": "构件风", "briefing": "作战简报", "editorial": "编辑长文"}
+# 平手时的优先级：越素越靠前（briefing > editorial > muse）
+VISUAL_TIEBREAK = {"briefing": 2, "editorial": 1, "muse": 0}
+CARD_GRID_TYPES = {"cards", "vs_cards"}
+FAMILY_TYPES = {"cards", "vs_cards", "tier_rows", "steps", "checklist", "kpis"}
 
 
 def esc(value):
@@ -510,6 +517,33 @@ def render_verdict(verdict):
     return "\n".join(parts)
 
 
+def choose_visual(data, mode):
+    """按内容信号选视觉方向：默认选最素的那套，不默认最花的。"""
+    counts = {}
+    for section in data.get("sections", []):
+        for block in section.get("blocks", []):
+            t = block.get("type")
+            counts[t] = counts.get(t, 0) + 1
+            if t == "cards" and block.get("filterable"):
+                counts["filterable_cards"] = counts.get("filterable_cards", 0) + 1
+    scores = {
+        "muse": (counts.get("filterable_cards", 0) * 3
+                 + counts.get("vs_cards", 0) * 2
+                 + counts.get("tier_rows", 0)
+                 + (2 if mode == "artifact" else 0)),
+        "briefing": (counts.get("checklist", 0) * 2
+                     + counts.get("steps", 0) * 2
+                     + counts.get("cards", 0)
+                     + (1 if mode == "hybrid" else 0)),
+        "editorial": (counts.get("sources", 0) * 2
+                      + counts.get("quote", 0) * 2
+                      + counts.get("kv", 0)
+                      + counts.get("table", 0)
+                      + (2 if mode == "report" else 0)),
+    }
+    return max(VISUALS, key=lambda v: (scores[v], VISUAL_TIEBREAK[v]))
+
+
 def resolve_mode_and_preset(data):
     mode = data.get("mode", "hybrid")
     if mode not in ("report", "artifact", "hybrid"):
@@ -522,11 +556,16 @@ def resolve_mode_and_preset(data):
     toc_style = data.get("toc_style", "auto")
     if toc_style == "auto":
         toc_style = "chips" if mode == "artifact" else "sidebar"
-    return mode, preset, toc_style
+    visual = data.get("visual", "auto")
+    if visual == "auto":
+        visual = choose_visual(data, mode)
+    if visual not in VISUALS:
+        raise ValueError("不支持的 visual: %r（仅支持 auto / muse / briefing / editorial）" % visual)
+    return mode, preset, toc_style, visual
 
 
 def build(data, css, js):
-    mode, preset, toc_style = resolve_mode_and_preset(data)
+    mode, preset, toc_style, visual = resolve_mode_and_preset(data)
     sections = data.get("sections", [])
     lang = data.get("lang", "zh-CN")
     site = data.get("site", "长文构件")
@@ -589,7 +628,7 @@ def build(data, css, js):
 
     kicker_html = '<p class="kicker">%s</p>' % esc(kicker) if kicker else ""
     deck_html = '<p class="deck">%s</p>' % esc(deck) if deck else ""
-    extra_meta = "<span>%s</span>" % esc(mode_label)
+    extra_meta = "<span>%s · %s</span>" % (esc(mode_label), esc(VISUAL_LABELS[visual]))
     footer_left = data.get("footer_note") or ("%s · %s · %s" % (site, mode_label, date_txt))
     footer_right = "单文件自包含 · 零外部依赖 · 移动端优先"
 
@@ -598,6 +637,7 @@ def build(data, css, js):
         doc_id=esc(doc_id),
         mode=esc(mode),
         preset=esc(preset),
+        visual=esc(visual),
         description=esc(description),
         title=esc(title),
         css=css,
@@ -644,6 +684,21 @@ def static_check(data, out_html):
                 source_count += len(b.get("items", []))
             if b.get("type") == "table" and not b.get("source"):
                 warnings.append("表格「%s」缺少 source 来源说明" % (b.get("caption") or "未命名"))
+
+    # 页面级组件预算：防止所有清单都退化成卡片网格
+    card_blocks = 0
+    families = set()
+    for s in sections:
+        for b in s.get("blocks", []):
+            t = b.get("type")
+            if t in CARD_GRID_TYPES:
+                card_blocks += 1
+            if t in FAMILY_TYPES:
+                families.add(t)
+    if card_blocks > 2:
+        warnings.append("卡片网格区块 %d 处（建议 ≤2）：超过后请改用 prose / table / steps" % card_blocks)
+    if len(families) > 4:
+        warnings.append("组件家族 %d 种（建议 ≤4）：%s" % (len(families), "、".join(sorted(families))))
 
     cited_nums = [int(n) for n in re.findall(r'href="#src-(\d+)"', out_html)]
     for n in sorted(set(cited_nums)):

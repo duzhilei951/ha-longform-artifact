@@ -1,6 +1,6 @@
 {
   "skill_name": "ha-longform-artifact",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "evals": [
     {
       "id": 1,
@@ -46,6 +46,31 @@
       "expected_mode": "none",
       "assertions": [
         "不应触发 ha-longform-artifact，应路由至 web-video-presentation 或 html-deck"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "行动指南自动路由为作战简报",
+      "prompt": "把这份面试作战指南做成手机网页：包含 8 个盲区纠偏、7 道必答题、4 个反问和考前 40 分钟清单，明早要在手机上快速扫。",
+      "expected_mode": "hybrid",
+      "expected_visual": "briefing",
+      "assertions": [
+        "visual 自动判为 briefing（或显式指定 briefing），不是 muse",
+        "页面不使用深色大结论卡 + 圆角卡片网格的 Muse 骨架",
+        "卡片网格区块 <= 2 处，组件家族 <= 4 种，--check 无预算 warning",
+        "通过 qa_check.py 验收（窄屏无横向溢出、正文 >=16px）"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "同一 JSON 三种视觉方向必须骨架级不同",
+      "prompt": "用 assets/sample-hybrid.json 分别以 visual=muse / briefing / editorial 编译三次，并输出 qa_check 的 signature。",
+      "expected_mode": "hybrid",
+      "assertions": [
+        "三次输出的 data-visual 分别为 muse / briefing / editorial",
+        "signature.verdictBg、signature.cardShadow、signature.cardRadius、signature.proseFont 至少三项出现差异",
+        "editorial 的 proseFont 为衬线字体，briefing 的卡片 shadow 为 none",
+        "三份 HTML 均通过 qa_check.py 静态与浏览器验收"
       ]
     }
   ]

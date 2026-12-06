@@ -1,0 +1,366 @@
+{
+  "mode": "hybrid",
+  "theme_preset": "auto",
+  "toc_style": "auto",
+  "lang": "zh-CN",
+  "site": "智研构件",
+  "kicker": "输出方法论 · 2026-12-06 · TODAY × Muse 融合样本",
+  "headline": "把长文当成信息产品：守住首屏结论与 16/28 尺度，报告的证据链也能和构件的交互感合二为一",
+  "deck": "过往的长文网页要么字小密麻像文档，要么花哨但缺乏来源与边界。本文用融合模式（hybrid）示范：如何用一套 JSON 编译器，同时拿下 TODAY 的严密论证骨架与 Muse 的移动端可探索体验。",
+  "date": "2026-12-06",
+  "reading_time": "auto",
+  "verdict": {
+    "title": "核心结论：先用三段架构选模式，再用同一套移动尺度渲染",
+    "summary": "“生硬、乱、偏电脑端”的根因不是缺特效，而是缺第一屏 payoff、正文低于 16px、多列桌面只缩小不重排。融合模式在首屏与对比节引入构件卡片，在论证与结尾保留报告的引用与边界。",
+    "stats": [
+      {
+        "value": "16 / 28",
+        "label": "手机正文尺度",
+        "note": "字号 / 行高，约 1.75 倍"
+      },
+      {
+        "value": "3 种模式",
+        "label": "report / artifact / hybrid",
+        "note": "同一编译器一键切换"
+      },
+      {
+        "value": "0 外链",
+        "label": "完全离线自包含",
+        "note": "内联样式脚本与 SVG"
+      }
+    ],
+    "scorebar": {
+      "left": {
+        "title": "TODAY 报告骨架 · 强论证",
+        "note": "目录进度 · 指标表 · 引用编号 · 不确定度",
+        "pct": 85
+      },
+      "mid": "×",
+      "right": {
+        "title": "Muse 构件表达 · 强扫描",
+        "note": "首屏 Verdict · 色带分级 · 筛选卡 · VS 卡",
+        "pct": 88
+      }
+    },
+    "note_strip": "口径说明：本示例用于验证 HA-longform-artifact 编译器的融合模式渲染、窄屏自适应、筛选交互与锚点防遮挡能力。"
+  },
+  "sections": [
+    {
+      "id": "why-hybrid",
+      "title": "为什么需要融合模式，而不是二选一",
+      "subtitle": "纯报告容易“后半段对比表格太干”，纯构件容易“缺少因果推演和来源追溯”。",
+      "blocks": [
+        {
+          "type": "prose",
+          "html": "<p>真实的长篇研究往往分成两半：前半段需要<strong>建立因果链、核对数字、说明边界</strong>，这正是 TODAY 报告面板最擅长的区间；后半段往往要落地成<strong>分级方案、对象库、路线对比或行动清单</strong>，这时 Muse 构件的色带行和可筛选卡片比长表格直观得多<a class=\"cite\" href=\"#src-1\">1</a>。</p><p>融合模式（hybrid）并非把两种界面硬拼在同一段里，而是用统一的阅读尺度和色彩令牌做底座，让<strong>每一节只用一种主导视觉语言</strong>。</p>"
+        },
+        {
+          "type": "table",
+          "caption": "三种模式能力与适用边界对照",
+          "head": [
+            "模式",
+            "主导任务",
+            "首屏结构",
+            "导航形式",
+            "典型场景"
+          ],
+          "rows": [
+            [
+              "report",
+              "说服与审计",
+              "封面 + 深色结论 + KPI",
+              "桌面侧栏 + 手机胶囊",
+              "深度研报、复盘、白皮书"
+            ],
+            [
+              "artifact",
+              "启发与探索",
+              "Hero + Verdict + Scorebar",
+              "吸顶 Chips 横条",
+              "排名分级、产品库、对比卡"
+            ],
+            [
+              "hybrid",
+              "论证 + 决策落地",
+              "Hero + Verdict + 可选 Scorebar",
+              "侧栏/胶囊 + 可选 Chips",
+              "长篇方案书、技术选型、课程专题"
+            ]
+          ],
+          "source": "HA-longform-artifact 设计规范（2026-12-06）。"
+        }
+      ]
+    },
+    {
+      "id": "tiers",
+      "title": "内容分级标尺：把不同信息放进对的层级",
+      "subtitle": "来自 Muse 构件模式的色带行（tier_rows），手机端侧带自动缩为 64px，不挤压正文。",
+      "blocks": [
+        {
+          "type": "tier_rows",
+          "rows": [
+            {
+              "badge": "S",
+              "badge_sub": "首屏必看",
+              "tone": "s",
+              "title": "结论与口径层（10 秒带走）",
+              "desc": "结论式标题 + 导语阅读合同 + 深色 Verdict 结论卡 + 3 个核心数字 + 口径边界条。",
+              "bench": "硬指标：手机 10 秒内能复述主判断",
+              "chips": [
+                {
+                  "text": "headline",
+                  "tone": "hero"
+                },
+                {
+                  "text": "verdict",
+                  "tone": "hero"
+                },
+                "note_strip"
+              ]
+            },
+            {
+              "badge": "A",
+              "badge_sub": "主干论证",
+              "tone": "a",
+              "title": "报告面板层（3 分钟看懂逻辑）",
+              "desc": "一节一个 H2 判断，白面板承载 2–4 段短文字，搭配 0–1 个横滑表格或条形图。",
+              "bench": "硬指标：正文 16/28px，单段 ≤ 5 行",
+              "chips": [
+                "prose",
+                "table",
+                "bars",
+                "findings"
+              ]
+            },
+            {
+              "badge": "B",
+              "badge_sub": "结构探索",
+              "tone": "b",
+              "title": "交互构件层（按需筛选对比）",
+              "desc": "将多对象比较、路线优劣、发布自检从枯燥长段落解放为可点击过滤的卡片与 VS 对比卡。",
+              "bench": "硬指标：触控按钮 ≥ 40px，窄屏全单列",
+              "chips": [
+                {
+                  "text": "cards",
+                  "tone": "doom"
+                },
+                {
+                  "text": "vs_cards",
+                  "tone": "doom"
+                },
+                "checklist"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components",
+      "title": "常用组件库：按分类筛选查看",
+      "subtitle": "点击下方分类按钮可实时过滤卡片，演示零依赖 Vanilla JS 交互能力。",
+      "blocks": [
+        {
+          "type": "cards",
+          "filterable": true,
+          "items": [
+            {
+              "tag": "报告块",
+              "category": "报告叙事",
+              "tone": "hero",
+              "meta": "移动端滚动容器",
+              "title": "自适应横滑表格（table）",
+              "body": "外层自动包裹 overflow-x:auto，ResizeObserver 实测列宽超出时才显示“左右滑动查看”，绝不撑破 390px 页面。",
+              "risk": "规范要求：每张表下方必须附带 source 来源行。"
+            },
+            {
+              "tag": "报告块",
+              "category": "报告叙事",
+              "tone": "hero",
+              "meta": "纯 CSS 数据条",
+              "title": "横向对比条形图（bars）",
+              "body": "无需加载 ECharts 即可呈现直观数量差距，窄屏下自动切换为标签独占一行的紧凑排版。",
+              "risk": "注意：单组数据不超过 8 行，避免手机滑太久。"
+            },
+            {
+              "tag": "构件块",
+              "category": "交互构件",
+              "tone": "doom",
+              "meta": "支持多分类过滤",
+              "title": "可筛选卡片网格（cards）",
+              "body": "桌面端多列铺开，640px 以下自动塌缩为单列全宽；每张卡固定“标签 + 标题 + 解释 + 隐患”四槽位。",
+              "risk": "忌讳：每张卡写超过 120 字会退化成小文章。"
+            },
+            {
+              "tag": "构件块",
+              "category": "交互构件",
+              "tone": "doom",
+              "meta": "左右→上下堆叠",
+              "title": "双边对位卡（vs_cards）",
+              "body": "呈现两个方案或阵营的优劣势对比条与胜出结论；窄屏自动从三列横向变为纵向堆叠。",
+              "risk": "注意：百分比条仅用于有明确口径的量化对比。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "matchups",
+      "title": "关键路线对位：传统手写 HTML vs JSON 编译器",
+      "blocks": [
+        {
+          "type": "vs_cards",
+          "items": [
+            {
+              "left_name": "手写自由 HTML",
+              "left_tag": "每次从零写 CSS",
+              "right_name": "JSON 契约 + 编译器",
+              "right_tag": "HA-longform-artifact",
+              "bar_pct": 20,
+              "winner": "编译器胜 · 稳定性与一致性",
+              "winner_tone": "doom",
+              "summary": "手写容易出现字号漂移、窄屏溢出错位；编译器把 16/28 尺度、深浅模式、锚点防遮挡与表格横滑全部固化在模板里。"
+            },
+            {
+              "left_name": "仅纯文本 Markdown",
+              "left_tag": "信息扁平、重点埋没",
+              "right_name": "五层信息 + 块决策树",
+              "right_tag": "先结论、后证据",
+              "bar_pct": 25,
+              "winner": "结构化胜 · 30 秒可读性",
+              "winner_tone": "hero",
+              "summary": "手机阅读没有耐心从“背景”慢慢铺垫；强制把结论和 3 个数字提到第一屏，让读者随时停下来都不算白读。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metrics",
+      "title": "性能与体量实测：单文件保持轻量",
+      "blocks": [
+        {
+          "type": "bars",
+          "caption": "编译后单文件各模块体积占比估算（KB）",
+          "max": 35,
+          "rows": [
+            {
+              "label": "内联样式系统 (base.css)",
+              "value_text": "18 KB",
+              "values": [
+                {
+                  "name": "CSS",
+                  "value": 18,
+                  "color": "c1"
+                }
+              ]
+            },
+            {
+              "label": "渐进交互脚本 (base.js)",
+              "value_text": "6 KB",
+              "values": [
+                {
+                  "name": "JS",
+                  "value": 6,
+                  "color": "c2"
+                }
+              ]
+            },
+            {
+              "label": "正文与结构数据",
+              "value_text": "12 KB",
+              "values": [
+                {
+                  "name": "内容",
+                  "value": 12,
+                  "color": "c3"
+                }
+              ]
+            },
+            {
+              "label": "外部 CDN 请求",
+              "value_text": "0 KB",
+              "values": [
+                {
+                  "name": "外链",
+                  "value": 0,
+                  "color": "c4"
+                }
+              ]
+            }
+          ],
+          "legend": [
+            {
+              "name": "样式基座",
+              "color": "c1"
+            },
+            {
+              "name": "交互脚本",
+              "color": "c2"
+            },
+            {
+              "name": "内容体量",
+              "color": "c3"
+            }
+          ],
+          "source": "按本技能默认模板与典型 4,000 字长文估算<a class=\"cite\" href=\"#src-2\">2</a>。"
+        }
+      ]
+    },
+    {
+      "id": "boundaries",
+      "title": "使用边界与不确定度说明",
+      "blocks": [
+        {
+          "type": "kv",
+          "items": [
+            {
+              "k": "高确定项",
+              "v": "单文件零外链、手机 16/28px 阅读尺度、窄屏无横向溢出、深浅模式持久化。"
+            },
+            {
+              "k": "适用边界",
+              "v": "适合深度报告、评测对比、方案选型与知识专题；不适合 16:9 幻灯片或重型后端应用。"
+            },
+            {
+              "k": "待扩展项",
+              "v": "若需要复杂统计图（如多维雷达/散点图），建议按需嵌入轻量内联 SVG 而非外链图表库。"
+            }
+          ]
+        },
+        {
+          "type": "checklist",
+          "id": "sample-qa",
+          "items": [
+            "手机 390px 下无横向溢出，所有多列卡片已自动堆叠为单列",
+            "第一屏已包含结论卡与 3 个核心统计数字",
+            "点击上方吸顶导航或目录抽屉，章节标题不被遮挡",
+            "切换右上角深浅模式，表格、卡片与对比条均清晰可读"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "title": "参考来源",
+      "blocks": [
+        {
+          "type": "sources",
+          "items": [
+            {
+              "title": "05_可复用方案：两种模式与移动端规范（TODAY × Muse 联合逆向）",
+              "host": "本地研究台账 · 2026-12-06",
+              "date": "2026-12-06"
+            },
+            {
+              "title": "04_复刻实现：长文阅读稿单文件编译器规范",
+              "host": "本地研究台账 · 2026-12-06",
+              "date": "2026-12-06"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "visual": "editorial"
+}

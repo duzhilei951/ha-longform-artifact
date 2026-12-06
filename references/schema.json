@@ -20,6 +20,12 @@
       "enum": ["auto", "sidebar", "chips", "both", "none"],
       "default": "auto"
     },
+    "visual": {
+      "type": "string",
+      "enum": ["auto", "muse", "briefing", "editorial"],
+      "default": "auto",
+      "description": "视觉方向：muse=构件卡片风；briefing=单列作战简报；editorial=衬线编辑长文。auto 按内容信号选择最素的匹配项。"
+    },
     "lang": { "type": "string", "default": "zh-CN" },
     "site": { "type": "string", "default": "长文构件" },
     "title": { "type": "string" },

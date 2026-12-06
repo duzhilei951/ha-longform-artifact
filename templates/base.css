@@ -1594,6 +1594,315 @@ html:lang(zh) .deck {
 .sheet-list a.on { background: var(--accent-tint); color: var(--ink); font-weight: 700; }
 .sheet-list i { width: 22px; flex: none; color: var(--ink-soft); font-size: 12px; font-style: normal; font-variant-numeric: tabular-nums; }
 
+/* ============================================================
+   视觉方向（visual）：muse / briefing / editorial
+   mode 管信息架构，visual 管视觉语言；muse 保持上面原有样式
+   ============================================================ */
+
+/* ---------- briefing · 作战简报：单列、细线、方形编号、几乎无卡片 ---------- */
+html[data-visual="briefing"] {
+  --frame: 880px;
+  --radius: 4px;
+  --radius-sm: 3px;
+  --shadow: none;
+  --section-gap: 44px;
+  --heading-font: var(--sans);
+}
+
+html[data-visual="briefing"] .kicker {
+  font-family: var(--mono);
+  letter-spacing: .06em;
+}
+
+html[data-visual="briefing"] .cover h1 {
+  font-family: var(--sans);
+  letter-spacing: -.02em;
+}
+
+html[data-visual="briefing"] .verdict {
+  background: var(--card);
+  color: var(--ink-body);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+html[data-visual="briefing"] .verdict-title {
+  color: var(--ink);
+  font-size: clamp(19px, 2.2vw, 22px);
+}
+
+html[data-visual="briefing"] .verdict-summary {
+  color: var(--ink-body);
+  opacity: 1;
+}
+
+html[data-visual="briefing"] .verdict-grid {
+  gap: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+html[data-visual="briefing"] .verdict-stat {
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  padding: 4px 14px 4px 0;
+}
+
+html[data-visual="briefing"] .verdict-stat:last-child { border-right: 0; }
+html[data-visual="briefing"] .verdict-stat b { color: var(--ink); }
+html[data-visual="briefing"] .verdict-stat span { opacity: .75; }
+
+@media (max-width: 640px) {
+  html[data-visual="briefing"] .verdict-stat {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 8px 0;
+  }
+  html[data-visual="briefing"] .verdict-stat:last-child { border-bottom: 0; }
+}
+
+html[data-visual="briefing"] .takeaway {
+  background: var(--card2);
+  color: var(--ink-body);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+html[data-visual="briefing"] .takeaway .prose strong,
+html[data-visual="briefing"] .takeaway .prose b { color: var(--ink); }
+html[data-visual="briefing"] .takeaway .prose a { color: var(--accent-ink); }
+
+html[data-visual="briefing"] .section {
+  border-top: 2px solid var(--ink);
+  padding-top: 14px;
+}
+html[data-visual="briefing"] .section:first-of-type { border-top: 0; padding-top: 0; }
+html[data-visual="briefing"] .sec-head { margin-bottom: 10px; }
+html[data-visual="briefing"] .sec-no {
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1;
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--bg);
+}
+html[data-visual="briefing"] .section h2 {
+  font-family: var(--sans);
+  font-size: clamp(20px, 2vw, 23px);
+}
+
+html[data-visual="briefing"] .panel {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+html[data-visual="briefing"] .panel > * + * { margin-top: 20px; }
+
+html[data-visual="briefing"] .cards-grid,
+html[data-visual="briefing"] .steps-grid { grid-template-columns: 1fr; gap: 0; }
+
+html[data-visual="briefing"] .card,
+html[data-visual="briefing"] .step-card,
+html[data-visual="briefing"] .checklist,
+html[data-visual="briefing"] .tier-row,
+html[data-visual="briefing"] .vs-card {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 16px 0;
+}
+
+html[data-visual="briefing"] .tier-badge {
+  background: transparent;
+  color: var(--ink);
+  border-right: 1px solid var(--line);
+}
+html[data-visual="briefing"] .tier-badge b { color: var(--ink); font-size: 26px; }
+html[data-visual="briefing"] .tier-badge span { color: var(--ink-mid); opacity: 1; }
+
+html[data-visual="briefing"] .filter-btn,
+html[data-visual="briefing"] .chip,
+html[data-visual="briefing"] .step-no,
+html[data-visual="briefing"] .card-tag { border-radius: 4px; }
+
+html[data-visual="briefing"] .note,
+html[data-visual="briefing"] .quote { border-radius: var(--radius); }
+
+/* ---------- editorial · 编辑长文：衬线、留白、引文、无面板底 ---------- */
+html[data-visual="editorial"] {
+  --frame: 900px;
+  --radius: 0px;
+  --shadow: none;
+  --section-gap: 54px;
+  --heading-font: var(--serif);
+}
+
+html[data-visual="editorial"] .cover h1 {
+  font-family: var(--serif);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+html[data-visual="editorial"] .deck {
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+html[data-visual="editorial"] .prose {
+  font-family: var(--serif);
+  font-size: var(--read-fs);
+  line-height: 1.8;
+}
+
+html[data-visual="editorial"] .verdict {
+  background: transparent;
+  color: var(--ink-body);
+  border: 0;
+  border-top: 3px double var(--ink);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 22px 0;
+}
+
+html[data-visual="editorial"] .verdict-title {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+html[data-visual="editorial"] .verdict-summary {
+  color: var(--ink-body);
+  opacity: 1;
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+html[data-visual="editorial"] .verdict-grid {
+  gap: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+html[data-visual="editorial"] .verdict-stat {
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  padding: 0 16px;
+}
+html[data-visual="editorial"] .verdict-stat:first-child { padding-left: 0; }
+html[data-visual="editorial"] .verdict-stat:last-child { border-right: 0; }
+html[data-visual="editorial"] .verdict-stat b {
+  color: var(--ink);
+  font-family: var(--serif);
+}
+html[data-visual="editorial"] .verdict-stat span { opacity: .75; }
+
+@media (max-width: 640px) {
+  html[data-visual="editorial"] .verdict-stat {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 10px 0;
+  }
+  html[data-visual="editorial"] .verdict-stat:last-child { border-bottom: 0; }
+}
+
+html[data-visual="editorial"] .takeaway {
+  background: transparent;
+  color: var(--ink-body);
+  border: 0;
+  border-left: 2px solid var(--ink);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 8px 0 8px 22px;
+}
+html[data-visual="editorial"] .takeaway .prose {
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.8;
+}
+html[data-visual="editorial"] .takeaway .prose strong,
+html[data-visual="editorial"] .takeaway .prose b { color: var(--ink); }
+html[data-visual="editorial"] .takeaway .prose a { color: var(--accent-ink); }
+
+html[data-visual="editorial"] .sec-head { display: block; }
+html[data-visual="editorial"] .sec-no {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .12em;
+  color: var(--ink-soft);
+}
+html[data-visual="editorial"] .section h2 {
+  font-family: var(--serif);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+html[data-visual="editorial"] .panel {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+html[data-visual="editorial"] .panel > * + * { margin-top: 24px; }
+
+html[data-visual="editorial"] .card,
+html[data-visual="editorial"] .step-card,
+html[data-visual="editorial"] .checklist,
+html[data-visual="editorial"] .tier-row,
+html[data-visual="editorial"] .vs-card {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 18px 0;
+}
+
+html[data-visual="editorial"] .cards-grid { gap: 0 32px; }
+html[data-visual="editorial"] .card h3 { font-family: var(--serif); font-size: 18px; }
+
+html[data-visual="editorial"] .tier-badge {
+  background: transparent;
+  color: var(--ink);
+  border-right: 1px solid var(--line);
+}
+html[data-visual="editorial"] .tier-badge b { color: var(--ink); font-family: var(--serif); }
+html[data-visual="editorial"] .tier-badge span { color: var(--ink-mid); opacity: 1; }
+
+html[data-visual="editorial"] .quote {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 22px 0;
+}
+html[data-visual="editorial"] .quote .prose {
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.85;
+}
+
 @media print {
   .reader-header, .fab, .sheet, .scrim, .sidebar, .chips-toc, .table-hint, .cards-filter { display: none !important; }
   body { background: #fff !important; color: #000 !important; }
