@@ -1,0 +1,52 @@
+{
+  "skill_name": "ha-longform-artifact",
+  "version": "1.0.0",
+  "evals": [
+    {
+      "id": 1,
+      "name": "长篇研究文档转融合模式网页",
+      "prompt": "我刚写完一份 4000 字的 AI Agent 框架选型分析（有背景推理、3 个核心指标、5 个框架的优缺点卡片，还有两两路线对比），帮我用长文构件模式做成一个手机点开就清楚、能直接发链接的单文件 HTML 网页。",
+      "expected_mode": "hybrid",
+      "assertions": [
+        "正确识别任务并调用 ha-longform-artifact",
+        "输出结构化 JSON 并调用 scripts/build_artifact.py 编译生成单文件 HTML",
+        "包含第一屏 verdict 结论卡与 3 个统计数字",
+        "同时使用了 report 块（prose/table/sources）与 artifact 块（cards/vs_cards）且未混在同一 panel 内",
+        "通过 scripts/qa_check.py 验收（零外链、390px 无横向溢出、正文 >=16px）"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "纯对比排名内容自动路由为构件模式",
+      "prompt": "我有 12 款主流大模型的价格与代码能力分层数据，想做成一个像 Muse 一样在手机上带分级色带、分类筛选按钮和对比条的交互页面。",
+      "expected_mode": "artifact",
+      "assertions": [
+        "正确选用 mode: artifact（暖纸衬线 + 吸顶 Chips 导航）",
+        "使用 tier_rows 表现分级标尺，使用 filterable cards 呈现 12 款模型",
+        "所有按钮与筛选器触控高度 >= 40px，窄屏下为单列",
+        "通过 qa_check.py 验收"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "严谨论证研报自动路由为报告模式",
+      "prompt": "把这份《2026 制造业 AI 质检落地复盘》Markdown 报告转成 TODAY 风格的移动端长文网页，要有目录、阅读进度、引用编号和不确定度说明。",
+      "expected_mode": "report",
+      "assertions": [
+        "正确选用 mode: report（slate 主题 + 桌面侧栏 + 手机右下角目录胶囊）",
+        "第一节为深色 takeaway 结论块 + kpis，而不是背景介绍",
+        "正文引用编号 #src-N 与文末 sources 一一对应",
+        "每个 table 均有 source 来源说明，且含 kv 不确定度边界节"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "负例测试（不误触发）：制作 16:9 演示幻灯片",
+      "prompt": "帮我把这篇产品发布稿做成一个 16:9 的点击推进网页幻灯片，配合口播音频方便我录屏发 B 站。",
+      "expected_mode": "none",
+      "assertions": [
+        "不应触发 ha-longform-artifact，应路由至 web-video-presentation 或 html-deck"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors & IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local workspace asset card
+_收藏卡.md
+
+# Build / QA temporary outputs
+dist/
+*.log
+__pycache__/
+*.pyc
+.temp/

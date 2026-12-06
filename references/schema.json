@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HA-longform-artifact Input Schema",
+  "type": "object",
+  "required": ["headline", "sections"],
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": ["report", "artifact", "hybrid"],
+      "default": "hybrid",
+      "description": "report=TODAY报告模式, artifact=Muse构件模式, hybrid=融合模式"
+    },
+    "theme_preset": {
+      "type": "string",
+      "enum": ["auto", "slate", "warm", "hybrid"],
+      "default": "auto"
+    },
+    "toc_style": {
+      "type": "string",
+      "enum": ["auto", "sidebar", "chips", "both", "none"],
+      "default": "auto"
+    },
+    "lang": { "type": "string", "default": "zh-CN" },
+    "site": { "type": "string", "default": "长文构件" },
+    "title": { "type": "string" },
+    "kicker": { "type": "string", "description": "栏目 · 日期 · 范围" },
+    "headline": { "type": "string", "description": "结论式主标题" },
+    "deck": { "type": "string", "description": "导语：起点、动作、口径、产物" },
+    "date": { "type": "string" },
+    "reading_time": { "oneOf": [{ "type": "string" }, { "type": "integer" }], "default": "auto" },
+    "description": { "type": "string" },
+    "footer_note": { "type": "string" },
+    "verdict": {
+      "type": "object",
+      "description": "第一屏核心结论区（推荐在 artifact / hybrid 模式使用；report 模式也可用或改用第一节 takeaway+kpis）",
+      "properties": {
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "stats": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["value", "label"],
+            "properties": {
+              "value": { "type": "string" },
+              "label": { "type": "string" },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "scorebar": {
+          "type": "object",
+          "properties": {
+            "left": {
+              "type": "object",
+              "properties": {
+                "title": { "type": "string" },
+                "note": { "type": "string" },
+                "pct": { "type": "integer", "minimum": 0, "maximum": 100 }
+              }
+            },
+            "mid": { "type": "string" },
+            "right": {
+              "type": "object",
+              "properties": {
+                "title": { "type": "string" },
+                "note": { "type": "string" },
+                "pct": { "type": "integer", "minimum": 0, "maximum": 100 }
+              }
+            }
+          }
+        },
+        "note_strip": { "type": "string" }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["title", "blocks"],
+        "properties": {
+          "id": { "type": "string" },
+          "no": { "type": "string" },
+          "title": { "type": "string" },
+          "subtitle": { "type": "string" },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["type"],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "takeaway",
+                    "kpis",
+                    "prose",
+                    "note",
+                    "table",
+                    "bars",
+                    "findings",
+                    "kv",
+                    "quote",
+                    "sources",
+                    "tier_rows",
+                    "cards",
+                    "vs_cards",
+                    "steps",
+                    "checklist"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
